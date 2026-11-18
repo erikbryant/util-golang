@@ -4,5 +4,5 @@ go 1.27.4
 
 require (
 	github.com/emicklei/dot v1.11.0
-	golang.org/x/text v0.43.0
+	golang.org/x/text v0.44.0
 )
