@@ -111,8 +111,24 @@ func Divisors[T common.Integers](n T) []T {
 	return d
 }
 
+// DivisorsCounted returns the number of divisors of n
+func DivisorsCounted(n int) int {
+	fc := FactorsCounted(n)
+	dc := 1
+
+	for _, c := range fc {
+		dc *= c + 1
+	}
+
+	return dc
+}
+
 // Factors returns a sorted list of the unique prime factors of n
 func Factors(n int) []int {
+	if n <= 1 {
+		return []int{}
+	}
+
 	if primey.Prime(n) {
 		return []int{n}
 	}
@@ -134,8 +150,12 @@ func Factors(n int) []int {
 	return f
 }
 
-// FactorsCounted returns counts of how many times each factor divides into n
+// FactorsCounted returns counts of how many times each prime factor divides into n
 func FactorsCounted(n int) map[int]int {
+	if n <= 1 {
+		return map[int]int{}
+	}
+
 	factors := make(map[int]int)
 
 	// Find all the 2 factors, since they are quick

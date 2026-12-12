@@ -141,6 +141,39 @@ func TestDivisors(t *testing.T) {
 	}
 }
 
+func TestDivisorsCounted(t *testing.T) {
+	testCases := []struct {
+		n        int
+		expected int
+	}{
+		{0, 1},
+		{1, 1},
+		{2, 2},
+		{3, 2},
+		{4, 3},
+		{5, 2},
+		{6, 4},
+		{7, 2},
+		{8, 4},
+		{9, 3},
+		{10, 4},
+		{11, 2},
+		{12, 6},
+		{20, 6},
+		{28, 6},
+		{100, 9},
+		{210, 16},
+		{2310, 32},
+	}
+
+	for _, testCase := range testCases {
+		answer := DivisorsCounted(testCase.n)
+		if answer != testCase.expected {
+			t.Errorf("ERROR: For %d expected %d, got %d", testCase.n, testCase.expected, answer)
+		}
+	}
+}
+
 func TestFactors(t *testing.T) {
 	testCases := []struct {
 		n        int
